@@ -6,14 +6,14 @@ from functionChoisir2 import choisir
 def tentative2(objets, K, V, rng, scores=None, T=0):
     """Retourne un temoin valide ou None selon la politique de choix."""
 
-    # Initialiser le sac vide
+    # Initialisation
     x = [0] * len(objets)
     poids = 0
     valeur = 0
 
     while True:
 
-        # Verifier si la cible est atteinte
+        # Verification si la cible est atteinte
         if valeur >= V:
             temoin = [i for i, xi in enumerate(x) if xi]
             return temoin if valider(objets, K, V, temoin) else None

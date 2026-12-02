@@ -10,16 +10,16 @@ def choisir(rng, candidats, scores, T):
     if T < 0:
         raise ValueError("La temperature doit etre positive ou nulle")
 
-    # Un seul tirage aleatoire
+    # tirage aleatoire
     u = rng.random()
 
-    # Cas 1 : tirage uniforme
+    # tirage uniforme
     if scores is None:
         return candidats[int(u * len(candidats))]
 
     scores_candidats = [scores[i] for i in candidats]
 
-    # Cas 2 : glouton T = 0
+    # glouton
     if T == 0:
         meilleur_score = max(scores_candidats)
 
@@ -33,7 +33,7 @@ def choisir(rng, candidats, scores, T):
 
         return meilleurs[position]
 
-    # Cas 3 : softmax T > 0
+    # softmax 
     m = max(scores_candidats)
 
     poids = [

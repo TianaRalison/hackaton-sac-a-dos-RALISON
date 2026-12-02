@@ -23,17 +23,12 @@ V = 25
 graines = [101, 202, 303]
 nombre_tentatives = 300
 
-
-# Calcul et normalisation des scores par valeur
 scores_valeur = qualites(objets, "valeur")
 scores_valeur = normaliser(scores_valeur)
 
-# Calcul et normalisation des scores par densite
 scores_densite = qualites(objets, "densite")
 scores_densite = normaliser(scores_densite)
 
-
-# Definition des trois politiques
 politiques = [
     ("Uniforme", None),
     ("Glouton par valeur", scores_valeur),

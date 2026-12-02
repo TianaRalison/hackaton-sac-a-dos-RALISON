@@ -4,20 +4,19 @@ from collections import Counter
 
 from functionChoisir2 import choisir
 
-# Objets de cours_3 : A, B et C
+# Objets de cours3
 objets = [
     (4, 7),
     (3, 5),
     (3, 5)
 ]
 
-# Calcul des densites brutes
+# Calcul densites 
 scores = [
     valeur / poids
     for poids, valeur in objets
 ]
 
-# Liste fixe des candidats
 candidats = [0, 1, 2]
 
 # Parametres du tirage
