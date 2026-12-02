@@ -11,18 +11,17 @@
 
 **Groupe :** … (5 étudiants au plus) · **Mention et niveau :** …
 
-| Membre (NOM, prénom) | Compte GitHub |
-|---|---|
-| ANDRIANARIMANJATO Njara | https://github.com/AndrianNjara |
-| RAHARIMALALA Henintsoa Tahiana Milenah | https://github.com/MilenahR |
-| RALISON Lanto Tiana Irene | https://github.com/TianaRalison |
+| Membre (NOM, prénom)                   | Compte GitHub                   |
+| -------------------------------------- | ------------------------------- |
+| ANDRIANARIMANJATO Njara                | https://github.com/AndrianNjara |
+| RAHARIMALALA Henintsoa Tahiana Milenah | https://github.com/MilenahR     |
+| RALISON Lanto Tiana Irene              | https://github.com/TianaRalison |
 
-
-| | |
-|---|---|
-| **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | 02 Dec 2026 |
+|                                                                                                                                                           |                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Dépôt**                                                                                                                                                 | https://github.com/TianaRalison/hackaton-sac-a-dos-RALISON |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non                                                  |
+| **Date du dernier commit**                                                                                                                                | 02 Dec 2026                                                |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -30,57 +29,58 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 ## 0. Reproduire nos résultats
 
-| | |
-|---|---|
-| **Langage et version** | Python 3.15 |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | 101, 202, 303 |
-| **Tentatives par graine et par réglage** | … |
+|                                           |                                                                                |
+| ----------------------------------------- | ------------------------------------------------------------------------------ |
+| **Langage et version**                    | Python 3.15                                                                    |
+| **Bibliothèques utilisées** (et pourquoi) | matplotlib (courbe) ; modules standard random, math, csv, json, pathlib, sys   |
+| **Générateur pseudo-aléatoire**           | … (lequel, comment il est initialisé)                                          |
+| **Graines**                               | 101, 202, 303                                                                  |
+| **Tentatives par graine et par réglage**  | … matplotlib (courbe) ; modules standard random, math, csv, json, pathlib, sys |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
+
 python main.py
-```
+python "code/PARTIE 3/question7.py"
+python "code/PARTIE 3/question8.py"
 
 Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
-Organisation du dépôt (un mot par fichier ou dossier) :
 
-```
 code/
- PARTIE 1/                 validation
-    functionChoisir.py       choix
-    functionTentative.py     tentative
-    functionValider.py       validation
-    impossible_3.py          impossibilité
-    Question3.py             question3
-    solveur_budget.py        solveur
-    tauxDeSucces.py          succès
- PARTIE 2/                 pondération
-    functionChoisir2.py      tirage
-    functionNormaliser.py    normalisation
-    functionQualites.py      qualité
-    functionTentative2.py    tentative
-    mesuresQualite6.py       mesures
-    testTiragePondere.py     test
- PARTIE 3/                 expériences
-    charger_instance.py      chargement
-    chemins.py               chemins
-    ecrire_csv.py            écriture
-    mesurer.py               mesure
-    question7.py             question7
-    question8.py             question8
-    scores_compromis.py      scores
- instances/                instances
- mesures_compromis/        résultats
- .gitignore                exclusions
- courbe_temperature.png    courbe
- main.py                   lancement
- README.md                 compte-rendu
-```
+PARTIE 1/ validation
+functionChoisir.py choix
+functionTentative.py tentative
+functionValider.py validation
+impossible_3.py impossibilité
+Question3.py question3
+solveur_budget.py solveur
+tauxDeSucces.py succès
+PARTIE 2/ pondération
+functionChoisir2.py tirage
+functionNormaliser.py normalisation
+functionQualites.py qualité
+functionTentative2.py tentative
+mesuresQualite6.py mesures
+testTiragePondere.py test
+PARTIE 3/ expériences
+charger_instance.py chargement
+chemins.py chemins
+ecrire_csv.py écriture
+mesurer.py mesure
+question7.py question7
+question8.py question8
+scores_compromis.py scores
+instances/ instances
+mesures_compromis/ résultats
+.gitignore exclusions
+courbe_temperature.png courbe
+main.py lancement
+README.md compte-rendu
+
+````
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
@@ -142,7 +142,7 @@ Donc P = 1/3 + 1/3 = 2/3.
 |---|---|---|---|---|
 | `cours_3` | 101 | 300  | 188 |62,7% |
 | `cours_3` | 202 | 300 | 206 | 68,7% |
-| `cours_3` | 303 | 300 | 208 | 69,9% |
+| `cours_3` | 303 | 300 | 208 | 69,3% |
 | **Total** | | 900 | 602 | 66,9% |
 
 Écart entre notre prédiction et notre mesure, et explication :
@@ -214,27 +214,69 @@ Notre fonction `choisir` reçoit la liste des candidats (les objets admissibles)
    - **Arrondis :** à cause des arrondis, le cumul final peut valoir 0,9999999 au lieu de 1 et ne jamais dépasser `u` (par exemple si u est très proche de 1). Dans ce cas, on renvoie le **dernier candidat** de la liste.
 
 ```python
-def choisir(candidats, scores, T, rng):
-    u = rng.random()                          # un seul tirage par choix
-    if scores is None:                        # uniforme
+
+import math
+
+def choisir(rng, candidats, scores, T):
+    """Choisit un candidat selon le glouton ou le softmax."""
+
+    if not candidats:
+        return None
+
+    if T < 0:
+        raise ValueError("La temperature doit etre positive ou nulle")
+
+    # tirage aleatoire
+    u = rng.random()
+
+    # tirage uniforme
+    if scores is None:
         return candidats[int(u * len(candidats))]
-    m = max(scores[j] for j in candidats)
-    if T == 0:                                # glouton
-        meilleurs = [j for j in candidats if scores[j] == m]
-        return meilleurs[int(u * len(meilleurs))]
-    a = [math.exp((scores[j] - m) / T) for j in candidats]   # softmax
-    total = sum(a)
+
+    scores_candidats = [scores[i] for i in candidats]
+
+    # glouton
+    if T == 0:
+        meilleur_score = max(scores_candidats)
+
+        meilleurs = [
+            candidats[k]
+            for k in range(len(candidats))
+            if scores_candidats[k] == meilleur_score
+        ]
+
+        position = int(u * len(meilleurs))
+
+        return meilleurs[position]
+
+    # softmax
+    m = max(scores_candidats)
+
+    poids = [
+        math.exp((q - m) / T)
+        for q in scores_candidats
+    ]
+
+    total = sum(poids)
+
+    probabilites = [
+        a / total
+        for a in poids
+    ]
+
     cumul = 0.0
-    for j, aj in zip(candidats, a):
-        cumul += aj / total
-        if cumul > u:                         # strictement supérieur
-            return j
-    return candidats[-1]                      # sécurité contre les arrondis
-```
+
+    for k in range(len(candidats)):
+        cumul += probabilites[k]
+
+        if cumul > u:
+            return candidats[k]
+
+    # Protection contre les erreurs d'arrondi
+    return candidats[-1]
+
 
 Avec un seul tirage de `u` par choix et une graine fixée, nos résultats sont reproductibles.
-
-
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
@@ -242,17 +284,18 @@ Au premier tirage, les trois objets sont admissibles (F = {A, B, C}).
 
 Densités : A = 7/4 = 1,75 ; B = C = 5/3 ≈ 1,6667. Le meilleur score est m = 1,75.
 
-| Objet | Densité qᵢ | aᵢ = exp((qᵢ − m)/T) | Pᵢ = aᵢ / Σ aⱼ | Cumul |
-|---|---|---|---|---|
-| A | 1,75 | exp(0) = 1 | 1 / 1,8692 ≈ **0,5350** | 0,5350 |
-| B | 1,6667 | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 0,7675 |
-| C | 1,6667 | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 1,0000 |
+| Objet | Densité qᵢ | aᵢ = exp((qᵢ − m)/T)  | Pᵢ = aᵢ / Σ aⱼ               | Cumul  |
+| ----- | ---------- | --------------------- | ---------------------------- | ------ |
+| A     | 1,75       | exp(0) = 1            | 1 / 1,8692 ≈ **0,5350**      | 0,5350 |
+| B     | 1,6667     | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 0,7675 |
+| C     | 1,6667     | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 1,0000 |
 
 Détail du calcul :
+
 - Pour B et C : (1,6667 − 1,75) / 0,10 = −0,0833 / 0,10 = −0,8333, donc a = exp(−0,8333) ≈ 0,4346.
 - Somme des aⱼ : 1 + 0,4346 + 0,4346 = 1,8692.
 
-Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = **1**  · Objet tiré pour u = 0,60 : **B**.
+Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = **1** · Objet tiré pour u = 0,60 : **B**.
 
 Raison : on parcourt les cumuls dans l'ordre A, B, C. Le cumul de A (0,5350) n'est pas strictement supérieur à 0,60. Le cumul de B (0,7675) l'est, donc on renvoie B.
 
@@ -262,11 +305,11 @@ Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréque
 
 Liste fixe : A, B, C avec les densités brutes de `cours_3` (1,75 ; 1,6667 ; 1,6667) et T = 0,10. Nous avons fait **100 000 tirages** avec la graine 101.
 
-| Objet | Probabilité attendue | Fréquence observée |
-|---|---|---|
-| A | 0,5350 | 0,5323 (53 225 tirages) |
-| B | 0,2325 | 0,2349 (23 490 tirages) |
-| C | 0,2325 | 0,2329 (23 285 tirages) |
+| Objet | Probabilité attendue | Fréquence observée      |
+| ----- | -------------------- | ----------------------- |
+| A     | 0,5350               | 0,5323 (53 225 tirages) |
+| B     | 0,2325               | 0,2349 (23 490 tirages) |
+| C     | 0,2325               | 0,2329 (23 285 tirages) |
 
 Les fréquences observées sont proches des probabilités attendues (écart inférieur à 0,3 point). Notre tirage pondéré est donc correct.
 
@@ -274,11 +317,11 @@ Mesures sur `qualite_6` (scores normalisés) :
 
 K = 10, V = 25. Graines 101, 202 et 303, avec 300 tentatives par graine (900 au total par politique).
 
-| Politique | Succès / tentatives | Taux |
-|---|---|---|
-| Uniforme | 755 / 900 | 83,9 % |
-| Glouton par valeur | 0 / 900 | 0 % |
-| Glouton par densité | 900 / 900 | 100 % |
+| Politique           | Succès / tentatives | Taux   |
+| ------------------- | ------------------- | ------ |
+| Uniforme            | 755 / 900           | 83,9 % |
+| Glouton par valeur  | 0 / 900             | 0 %    |
+| Glouton par densité | 900 / 900           | 100 %  |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
@@ -299,34 +342,32 @@ Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise p
 Instance : A (4, 7), B (3, 5), C (3, 5) et sept objets « petits » (3, 1). K = 6 et V = 10. La **seule** solution est {B, C} : il faut tirer B et C aux deux premiers tirages, dans n'importe quel ordre.
 
 - **Si le tirage favorise presque toujours le plus grand score :**
-  - Le meilleur score est celui de A (densité 1,75, contre 1,67 pour B et C). On tire donc presque toujours A en premier.
-  - Le poids passe à 4. Il reste 2 de place, et tous les autres objets pèsent 3 : plus rien ne rentre. La valeur est 7 < 10 : **échec**.
-  - Le glouton pur (T = 0) est donc prévu à **0 %** de succès.
+    - Le meilleur score est celui de A (densité 1,75, contre 1,67 pour B et C). On tire donc presque toujours A en premier.
+    - Le poids passe à 4. Il reste 2 de place, et tous les autres objets pèsent 3 : plus rien ne rentre. La valeur est 7 < 10 : **échec**.
+    - Le glouton pur (T = 0) est donc prévu à **0 %** de succès.
 
 - **Si les dix objets sont presque équiprobables (uniforme ou T très grand) :**
-  - Au 1er tirage, on tire B ou C avec une probabilité de 2/10. Au 2e tirage, il reste 8 candidats (le partenaire et les 7 petits ; A ne rentre plus). Il faut tomber sur le partenaire : 1/8.
-  - P(succès) = 2 × (1/10) × (1/8) = 1/40 = **2,5 %**.
-  - On risque de choisir un petit objet de valeur 1 : la cible 10 devient inatteignable. C'est aussi un **échec** presque certain.
+    - Au 1er tirage, on tire B ou C avec une probabilité de 2/10. Au 2e tirage, il reste 8 candidats (le partenaire et les 7 petits ; A ne rentre plus). Il faut tomber sur le partenaire : 1/8.
+    - P(succès) = 2 × (1/10) × (1/8) = 1/40 = **2,5 %**.
+    - On risque de choisir un petit objet de valeur 1 : la cible 10 devient inatteignable. C'est aussi un **échec** presque certain.
 
 **Conclusion avant mesure :** les deux extrêmes échouent, donc le meilleur réglage devrait se trouver **entre les deux**, avec une température moyenne.
 
-
 ### Question 7 : mesures (graines 101, 202, 303 ; 300 tentatives par graine)
 
-Scores : densités normalisées par min-max (A = 1, B = C ≈ 0,941, petits objets = 0). Chaque réglage utilise les mêmes graines et 300 tentatives par graine, soit 900 tentatives au total. Les lignes brutes (une par réglage et par graine) sont dans `mesures_compromis10.csv`.
+Scores : densités normalisées par min-max (A = 1, B = C ≈ 0,941, petits objets = 0). Chaque réglage utilise les mêmes graines et 300 tentatives par graine, soit 900 tentatives au total. Les lignes brutes (une par réglage et par graine) sont dans `	mesures_compromis/mesures_compromis10.csv`.
 
-| Réglage | Succès / tentatives (total des 3 graines) | Taux |
-|---|---|---|
-| Uniforme | 20 / 900 | 2,2 % |
-| Glouton par densité (T = 0) | 0 / 900 | 0 % |
-| T = 0,05 | 341 / 900 | 37,9 % |
-| T = 0,15 | 503 / 900 | **55,9 %** |
-| T = 0,30 | 390 / 900 | 43,3 % |
-| T = 0,70 | 121 / 900 | 13,4 % |
-| T = 2 | 42 / 900 | 4,7 % |
+| Réglage                     | Succès / tentatives (total des 3 graines) | Taux       |
+| --------------------------- | ----------------------------------------- | ---------- |
+| Uniforme                    | 20 / 900                                  | 2,2 %      |
+| Glouton par densité (T = 0) | 0 / 900                                   | 0 %        |
+| T = 0,05                    | 341 / 900                                 | 37,9 %     |
+| T = 0,15                    | 503 / 900                                 | **55,9 %** |
+| T = 0,30                    | 390 / 900                                 | 43,3 %     |
+| T = 0,70                    | 121 / 900                                 | 13,4 %     |
+| T = 2                       | 42 / 900                                  | 4,7 %      |
 
 Ces mesures sont proches des valeurs théoriques calculées exactement : 2,5 % (uniforme), 0 % (glouton), 38,1 %, 56,5 %, 43,6 %, 14,4 % et 5,0 % pour les cinq températures. La courbe a bien une forme **en cloche**, avec un maximum à **T = 0,15**.
-
 
 ### Question 8 : courbe et analyse
 
@@ -341,14 +382,14 @@ La courbe montre le taux de succès du softmax selon T (échelle logarithmique),
 La seule solution est {B, C}. Il faut donc réussir **deux tirages** de suite.
 
 - **Premier tirage :** il faut éviter A.
-  - A a le meilleur score (1), B et C un peu moins (0,94), et les sept petits objets 0.
-  - Si T est trop petit (glouton, T = 0,05), A est tiré presque à chaque fois. Le sac est alors bloqué : il reste 2 de place, et tous les autres objets pèsent 3.
-  - Il faut donc un T assez grand pour que B et C aient une vraie chance (environ 30 % chacun à T = 0,15). Il ne faut pas pour autant que les petits objets soient tirés.
+    - A a le meilleur score (1), B et C un peu moins (0,94), et les sept petits objets 0.
+    - Si T est trop petit (glouton, T = 0), A est toujours tiré ; à T = 0,05, il l'est environ 62 % du temps. Le sac est alors bloqué : il reste 2 de place, et tous les autres objets pèsent 3.
+    - Il faut donc un T assez grand pour que B et C aient une vraie chance (environ 29% chacun à T = 0,15). Il ne faut pas pour autant que les petits objets soient tirés.
 
 - **Deuxième tirage :** il faut bien choisir le partenaire.
-  - Après B, les objets admissibles sont C et les 7 petits objets (A ne rentre plus : 3 + 4 = 7 > 6). Il y a 8 candidats, dont un seul bon.
-  - Si T est trop grand (T = 0,70 ou 2), les 8 candidats ont presque la même probabilité. C n'a alors qu'environ 1/8 de chance, et un petit objet (valeur 1) rend la cible 10 impossible.
-  - Il faut donc un T assez petit pour que C écrase les petits objets (à T = 0,15, C est choisi dans plus de 90 % des cas).
+    - Après B, les objets admissibles sont C et les 7 petits objets (A ne rentre plus : 3 + 4 = 7 > 6). Il y a 8 candidats, dont un seul bon.
+    - Si T est trop grand (T = 0,70 ou 2), les 8 candidats ont presque la même probabilité. C n'a qu'environ 35 % de chance à T = 0,70 et 19 % à T = 2., et un petit objet (valeur 1) rend la cible 10 impossible.
+    - Il faut donc un T assez petit pour que C écrase les petits objets (à T = 0,15, C est choisi dans plus de 90 % des cas).
 
 **Compromis :** les deux tirages demandent des températures opposées. Le 1er tirage veut un T plus grand (pour écarter A), le 2e veut un T plus petit (pour repérer C). Le maximum est au milieu, à T = 0,15, d'où la forme en cloche.
 
@@ -366,8 +407,7 @@ Protocole : politiques = uniforme, glouton par densité, softmax T = 0,15 (densi
 4. Effet de la taille, conclusion : … (à rédiger seulement après avoir comparé les deux familles, avec les chiffres du CSV).
 5. Comment interpréter un taux mesuré de 0 % :
 
-Un taux de 0 % veut dire « aucun succès sur les tentatives faites ». Cela ne prouve pas que la solution n'existe pas. Pour une cible à 100 % de l'optimum, la solution existe (l'optimum est fourni), mais elle peut être très rare : le solveur n'a pas eu de chance avec ce budget. Un glouton, qui est déterministe (aux égalités près), donne 0 % ou 100 % : il suit toujours le même chemin, donc s'il échoue une fois, il échoue toujours. Pour distinguer « très rare » de « impossible », il faut augmenter le budget, changer la température, ou utiliser une méthode exacte. Pour une cible à 70 %, un 0 % serait plus surprenant et signalerait plutôt un bug ou une politique mal adaptée.
----
+## Un taux de 0 % veut dire « aucun succès sur les tentatives faites ». Cela ne prouve pas que la solution n'existe pas. Pour une cible à 100 % de l'optimum, la solution existe (l'optimum est fourni), mais elle peut être très rare : le solveur n'a pas eu de chance avec ce budget. Un glouton, qui est déterministe (aux égalités près), donne 0 % ou 100 % : il suit toujours le même chemin, donc s'il échoue une fois, il échoue toujours. Pour distinguer « très rare » de « impossible », il faut augmenter le budget, changer la température, ou utiliser une méthode exacte. Pour une cible à 70 %, un 0 % serait plus surprenant et signalerait plutôt un bug ou une politique mal adaptée.
 
 ## 5. Lien avec l'IA
 
@@ -388,9 +428,7 @@ Aucune stratégie n'est la meilleure partout : cela dépend de l'instance. Les c
 
 **Conclusion générale :** avec un budget fixé, le softmax à température moyenne est le plus robuste quand le meilleur score est un piège, comme sur `compromis_10`. Le glouton par densité suffit quand le meilleur score mène à la solution, comme sur `qualite_6`. L'uniforme est la référence : il réussit surtout quand les solutions sont fréquentes (66,9 % sur `cours_3`) et très peu quand elles sont rares (2,2 % sur `compromis_10`).
 
-**Limites :** ces résultats portent sur de très petites instances (3 à 10 objets). Un résultat INCONNU ne prouve jamais qu'il n'y a pas de solution. L'approfondissement (instances plus grandes) n'est pas traité ici : il faut ajouter nos propres mesures si nous le faisons.
----
-
+## **Limites :** ces résultats portent sur de très petites instances (3 à 10 objets). Un résultat INCONNU ne prouve jamais qu'il n'y a pas de solution. L'approfondissement (instances plus grandes) n'est pas traité ici : il faut ajouter nos propres mesures si nous le faisons.
 
 ## 7. Transparence sur l'usage de l'IA
 
@@ -401,15 +439,13 @@ Cochez une case :
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
 - [*] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
-
-
 ### Outils utilisés
 
-| Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
-|---|---|---|---|
-|Njara|ChatGPT https://chatgpt.com/share/6b100fb2-f2cc-83ea-9663-dea2c2198cab |comprendre, concevoir, coder, déboguer, rédiger |partie I |
-|Irene|ChatGPT https://chatgpt.com/share/6b1012a0-213c-83ea-a877-a53b839a59e4 |comprendre, concevoir, coder, déboguer, rédiger |partie II |
-|Milenah|ChatGPT https://chatgpt.com/share/6b10159a-3388-83e9-a43a-f0fa871d9f64 |comprendre, concevoir, coder, déboguer, rédiger |partie III |
+| Membre  | Outil (nom, version ou modèle)                                         | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
+| ------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------ | --------------------------------------------------- |
+| Njara   | ChatGPT https://chatgpt.com/share/6b100fb2-f2cc-83ea-9663-dea2c2198cab | comprendre, concevoir, coder, déboguer, rédiger                    | partie I                                            |
+| Irene   | ChatGPT https://chatgpt.com/share/6b1012a0-213c-83ea-a877-a53b839a59e4 | comprendre, concevoir, coder, déboguer, rédiger                    | partie II                                           |
+| Milenah | ChatGPT https://chatgpt.com/share/6b10159a-3388-83e9-a43a-f0fa871d9f64 | comprendre, concevoir, coder, déboguer, rédiger                    | partie III                                          |
 
 ### Principales invites (prompts)
 
@@ -424,8 +460,8 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
-|---|---|---|---|
-| … | … | … | … |
+| ------ | --------------- | --------------------------- | ----------------- |
+| …      | …               | …                           | …                 |
 
 ### Comment nous avons vérifié
 
@@ -433,15 +469,16 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 - **Tests** : `testTiragePondere.py` vérifie le tirage pondéré. [Préciser ce qui est testé : fréquences observées vs probabilités attendues, nombre de tirages.]
 - **Comparaison avec la théorie** : [Préciser, par ex. taux de succès mesuré (`tauxDeSucces.py`) vs prédiction de 1/3 par objet au premier tirage.]
 - **Erreur ou limite repérée dans une réponse d'IA** : [À compléter : quelle réponse, quelle erreur, comment vous l'avez détectée, comment vous l'avez corrigée.] Si aucune n'a été repérée : « Nous n'avons pas repéré d'erreur dans les réponses d'IA que nous avons utilisées. »
+
 ---
 
 ## 8. Répartition du travail
 
-| Membre | Contributions principales (parties, fichiers, fonctions) |
-|---|---|
-| Njara | PARTIE 1 |
-| IRENE | PARTIE 2 |
-| MILENAH | PARTIE 3 |
+| Membre  | Contributions principales (parties, fichiers, fonctions) |
+| ------- | -------------------------------------------------------- |
+| Njara   | PARTIE 1                                                 |
+| IRENE   | PARTIE 2                                                 |
+| MILENAH | PARTIE 3                                                 |
 
 ---
 
@@ -455,8 +492,9 @@ lecon pedagogique (pdf)
 
 Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, que la section 7 est complète et que chacun de nous peut expliquer tout le code rendu.
 
-| Membre | Date |
-|---|---|
-| Njara|02/11/26 |
-| Irène| 02/11/26 |
-|Milenah | 02/11/26 |
+| Membre  | Date     |
+| ------- | -------- |
+| Njara   | 02/12/26 |
+| Irène   | 02/12/26 |
+| Milenah | 02/12/26 |
+````
