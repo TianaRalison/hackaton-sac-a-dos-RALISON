@@ -288,45 +288,69 @@ Scores : densités normalisées par min-max (A = 1, B = C ≈ 0,941, petits obje
 Ces mesures sont proches des valeurs théoriques calculées exactement : 2,5 % (uniforme), 0 % (glouton), 38,2 %, 56,5 %, 43,6 %, 14,4 % et 5,0 % pour les cinq températures. La courbe a bien une forme **en cloche**, avec un maximum à **T = 0,15**.
 
 
-### Question 8 — courbe et analyse
+### Question 8 : courbe et analyse
 
-![Taux de succès en fonction de T](chemin/vers/notre_courbe.png)
+![Taux de succès en fonction de T](courbe_temperature.png)
 
-**Meilleur réglage essayé :** …
+La courbe montre le taux de succès du softmax selon T (échelle logarithmique), avec la référence uniforme (2,2 %, en pointillés gris) et le glouton (0 %).
+
+**Meilleur réglage essayé :** **T = 0,15**, avec **503 succès sur 900 tentatives, soit 55,9 %**. C'est environ 25 fois mieux que l'uniforme (2,2 %). Le glouton (0 %) est le pire réglage.
 
 **Explication de sa position** (rôle du premier choix, objets encore admissibles au deuxième tirage) :
 
-…
+La seule solution est {B, C}. Il faut donc réussir **deux tirages** de suite.
+
+- **Premier tirage :** il faut éviter A.
+  - A a le meilleur score (1), B et C un peu moins (0,94), et les sept petits objets 0.
+  - Si T est trop petit (glouton, T = 0,05), A est tiré presque à chaque fois. Le sac est alors bloqué : il reste 2 de place, et tous les autres objets pèsent 3.
+  - Il faut donc un T assez grand pour que B et C aient une vraie chance (environ 30 % chacun à T = 0,15). Il ne faut pas pour autant que les petits objets soient tirés.
+
+- **Deuxième tirage :** il faut bien choisir le partenaire.
+  - Après B, les objets admissibles sont C et les 7 petits objets (A ne rentre plus : 3 + 4 = 7 > 6). Il y a 8 candidats, dont un seul bon.
+  - Si T est trop grand (T = 0,70 ou 2), les 8 candidats ont presque la même probabilité. C n'a alors qu'environ 1/8 de chance, et un petit objet (valeur 1) rend la cible 10 impossible.
+  - Il faut donc un T assez petit pour que C écrase les petits objets (à T = 0,15, C est choisi dans plus de 90 % des cas).
+
+**Compromis :** les deux tirages demandent des températures opposées. Le 1er tirage veut un T plus grand (pour écarter A), le 2e veut un T plus petit (pour repérer C). Le maximum est au milieu, à T = 0,15, d'où la forme en cloche.
 
 ---
 
 ## 4. Approfondissement (facultatif)
 
-Tableau ou fichier CSV de référence : …
+Tableau ou fichier CSV de référence : `mesures_approfondissement.csv` (une ligne par famille, taille n, fraction d'optimum, politique et graine).
 
-1. Deux cibles sur la même instance : …
-2. Les trois tailles à fraction d'optimum fixée : …
-3. Comparaison des deux familles : …
-4. Effet de la taille, conclusion : …
-5. Comment interpréter un taux mesuré de 0 % : …
+Protocole : politiques = uniforme, glouton par densité, softmax T = 0,15 (densités normalisées) ; familles `independante_n` et `correlee_n` ; n = 12, 24, 48 ; cible = ⌈fraction × optimum⌉ avec fraction = 70 %, 90 %, 100 % ; graines 101, 202, 303 ; 300 tentatives par graine.
 
+1. Deux cibles sur la même instance : … (à compléter avec le CSV : par exemple 70 % contre 100 % de l'optimum sur `independante_24`, pour chaque politique).
+2. Les trois tailles à fraction d'optimum fixée : … (à compléter : n = 12, 24, 48 à 90 %, par exemple).
+3. Comparaison des deux familles : … (à compléter : indépendante contre corrélée, à n et fraction égaux).
+4. Effet de la taille, conclusion : … (à rédiger seulement après avoir comparé les deux familles, avec les chiffres du CSV).
+5. Comment interpréter un taux mesuré de 0 % :
+
+Un taux de 0 % veut dire « aucun succès sur les tentatives faites ». Cela ne prouve pas que la solution n'existe pas. Pour une cible à 100 % de l'optimum, la solution existe (l'optimum est fourni), mais elle peut être très rare : le solveur n'a pas eu de chance avec ce budget. Un glouton, qui est déterministe (aux égalités près), donne 0 % ou 100 % : il suit toujours le même chemin, donc s'il échoue une fois, il échoue toujours. Pour distinguer « très rare » de « impossible », il faut augmenter le budget, changer la température, ou utiliser une méthode exacte. Pour une cible à 70 %, un 0 % serait plus surprenant et signalerait plutôt un bug ou une politique mal adaptée.
 ---
 
 ## 5. Lien avec l'IA
 
 En deux phrases : quelle partie du tirage serait réutilisable pour choisir le prochain token d'un modèle de langage, et d'où proviendraient alors les scores ?
 
-…
+Le tirage softmax avec température (calcul des probabilités, puis cumul comparé à un `u` tiré dans [0, 1[) serait réutilisable tel quel pour choisir le prochain token parmi les mots possibles. Les scores ne viendraient plus d'une formule comme la densité, mais du modèle de langage lui-même : ce sont ses « logits », calculés par le réseau de neurones à partir du texte déjà écrit.
 
 ---
 
 ## 6. Conclusion
 
-Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et dans quelles conditions ? Appuyez chaque affirmation sur un chiffre mesuré.
+Aucune stratégie n'est la meilleure partout : cela dépend de l'instance. Les chiffres viennent de nos CSV (graines 101, 202, 303 ; 300 tentatives par graine, soit 900 par réglage).
 
-…
+- **Sur `cours_3`** (uniforme) : 602 succès sur 900, soit 66,9 %, pour une prédiction de 66,7 %.
+- **Sur `qualite_6`**, le glouton par densité est le meilleur : 900/900 (100 %), contre 755/900 (83,9 %) pour l'uniforme et 0/900 (0 %) pour le glouton par valeur. La densité tient compte du poids, la valeur seule non : le glouton par valeur prend le gros objet (9, 19) et bloque le sac.
+- **Sur `compromis_10`**, le softmax à **T = 0,15** est le meilleur réglage essayé : 503/900 (55,9 %). Il bat l'uniforme (20/900, 2,2 %) et le glouton par densité (0/900, 0 %). Le glouton échoue parce qu'il tire A en premier, ce qui bloque le sac. L'uniforme échoue parce qu'il choisit trop souvent un petit objet de valeur 1.
+- **Forme de la courbe :** le taux de succès monte puis redescend selon T : 37,9 % (T = 0,05), 55,9 % (0,15), 43,3 % (0,30), 13,4 % (0,70), 4,7 % (2). Une température moyenne est un compromis entre éviter le piège du meilleur score et ne pas choisir au hasard.
 
+**Conclusion générale :** avec un budget fixé, le softmax à température moyenne est le plus robuste quand le meilleur score est un piège, comme sur `compromis_10`. Le glouton par densité suffit quand le meilleur score mène à la solution, comme sur `qualite_6`. L'uniforme est la référence : il réussit surtout quand les solutions sont fréquentes (66,9 % sur `cours_3`) et très peu quand elles sont rares (2,2 % sur `compromis_10`).
+
+**Limites :** ces résultats portent sur de très petites instances (3 à 10 objets). Un résultat INCONNU ne prouve jamais qu'il n'y a pas de solution. L'approfondissement (instances plus grandes) n'est pas traité ici : il faut ajouter nos propres mesures si nous le faisons.
 ---
+
 
 ## 7. Transparence sur l'usage de l'IA
 
@@ -335,7 +359,9 @@ Quelle stratégie trouve le plus souvent une solution avec un budget fixé, et d
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [ ] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [*] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+
+
 
 ### Outils utilisés
 
