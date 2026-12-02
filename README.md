@@ -9,7 +9,7 @@
 
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** … (5 étudiants au plus) · **Mention et niveau :** …
+**Groupe :** Groupe RAHARIMALALA (3 étudiants) · **Mention et niveau :** M1 IGGLIA 4A
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
@@ -20,9 +20,9 @@
 
 | | |
 |---|---|
-| **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | 02 Dec 2026 |
+| **Dépôt** | https://github.com/TianaRalison/hackaton-sac-a-dos-RALISON |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
+| **Date du dernier commit** | 03 Dec 2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -33,20 +33,18 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 | | |
 |---|---|
 | **Langage et version** | Python 3.15 |
-| **Bibliothèques utilisées** (et pourquoi) | … |
-| **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
+| **Bibliothèques utilisées** (et pourquoi) | `random` (générateur pseudo-aléatoire avec graine), `math` (`exp` du softmax), `json` (lecture des instances), `csv` (écriture des mesures), `matplotlib` (courbe de température), `pathlib` (chemins des fichiers), `sys` (gestion des chemins d'import), `collections.Counter` (comptage des fréquences dans le test du tirage pondéré) |
+| **Générateur pseudo-aléatoire** | `random.Random(graine)` de la bibliothèque standard : une instance indépendante par graine (101, 202, 303), créée au début de chaque série de tentatives. Un seul `rng.random()` par choix. |
 | **Graines** | 101, 202, 303 |
-| **Tentatives par graine et par réglage** | … |
+| **Tentatives par graine et par réglage** | 300 (soit 900 par réglage) |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
 python main.py
-```
-
-Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
+
 Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
@@ -142,7 +140,7 @@ Donc P = 1/3 + 1/3 = 2/3.
 |---|---|---|---|---|
 | `cours_3` | 101 | 300  | 188 |62,7% |
 | `cours_3` | 202 | 300 | 206 | 68,7% |
-| `cours_3` | 303 | 300 | 208 | 69,9% |
+| `cours_3` | 303 | 300 | 208 | 69,3% |
 | **Total** | | 900 | 602 | 66,9% |
 
 Écart entre notre prédiction et notre mesure, et explication :
@@ -189,7 +187,7 @@ En résumé : un témoin **prouve** le OUI, mais l'absence de témoin **ne prouv
 
 ### `qualite_6` : prévision AVANT exécution
 
--**Premier choix du glouton par valeur :** le gros objet, car sa valeur (19) est la plus grande (contre 5 pour les petits).
+- **Premier choix du glouton par valeur :** le gros objet, car sa valeur (19) est la plus grande (contre 5 pour les petits).
   **Conséquence sur le remplissage :** le sac pèse 9, il reste 1 de place. Aucun petit objet (poids 2) ne rentre. La valeur finale est 19 < 25 : **échec à chaque tentative**. Le glouton par valeur est donc prévu à **0 %** de succès.
 
 - **Premier choix du glouton par densité :** un petit objet. Sa densité est 5/2 = 2,5, contre 19/9 ≈ 2,11 pour le gros. Les cinq petits ont le même score : le glouton en tire un au hasard parmi eux, ce qui ne change rien au résultat.
@@ -399,7 +397,7 @@ Aucune stratégie n'est la meilleure partout : cela dépend de l'instance. Les c
 Cochez une case :
 
 - [ ] Aucun membre du groupe n'a utilisé d'outil d'IA pour ce hackathon.
-- [*] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
+- [x] Un ou plusieurs membres ont utilisé des outils d'IA, détaillés ci-dessous.
 
 
 
@@ -425,7 +423,9 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … | … | … | … |
+| Partie 1 | Les explications de l'énoncé et le déroulement de `tentative` sur `cours_3` (sac vide, test de la cible, liste des candidats, arrêt si la liste est vide) ; calculs à la main de la question 1 | [à vérifier : ce qui a été adapté dans `functionTentative.py` / `functionValider.py`, et pourquoi] | [à vérifier : une suggestion ignorée, sinon écrire « Rien »] |
+| Partie 2 | La démarche en étapes de `choisir` (cas liste vide, puis glouton avec `max`) ; le code de l'étape 1 ecrit a la main, validé tel quel | [à vérifier : la suite de `choisir` (softmax, cumul, `u` unique) telle qu'elle est dans `functionChoisir2.py`] | [à vérifier : sinon « Rien »] |
+| Partie 3 | La structure de la liste `politiques` (nom, scores, température) et la boucle politique → graine → tentatives | Paramètres corrigés d'après l'énoncé : graines `[0, 1, 2, 3, 4]` → `[101, 202, 303]`, 1000 → 300 tentatives par graine, températures 0.1 / 0.2 / 0.5 / 1.0 → 0,05 / 0,15 / 0,30 / 0,70 / 2, pour respecter le protocole imposé | [à vérifier : sinon « Rien »] |
 
 ### Comment nous avons vérifié
 
@@ -440,8 +440,8 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
 | Njara | PARTIE 1 |
-| IRENE | PARTIE 2 |
-| MILENAH | PARTIE 3 |
+| Irene | PARTIE 2 |
+| Milenah | PARTIE 3 |
 
 ---
 
@@ -457,6 +457,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| Njara|02/11/26 |
-| Irène| 02/11/26 |
-|Milenah | 02/11/26 |
+| Njara|02/12/26 |
+| Irène| 02/12/26 |
+|Milenah | 02/12/26 |
