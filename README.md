@@ -15,13 +15,13 @@
 |---|---|
 | ANDRIANARIMANJATO Njara | https://github.com/AndrianNjara |
 | … | @… |
-| … | @… |
+| RALISON Lanto Tiana Irene | https://github.com/TianaRalison |
 
 | | |
 |---|---|
 | **Dépôt** | https://github.com/… |
 | **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | … |
+| **Date du dernier commit** | 02 Dec 2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -31,10 +31,10 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 | | |
 |---|---|
-| **Langage et version** | … |
+| **Langage et version** | Python 3.15 |
 | **Bibliothèques utilisées** (et pourquoi) | … |
 | **Générateur pseudo-aléatoire** | … (lequel, comment il est initialisé) |
-| **Graines** | … |
+| **Graines** | 101, 202, 303 |
 | **Tentatives par graine et par réglage** | … |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
