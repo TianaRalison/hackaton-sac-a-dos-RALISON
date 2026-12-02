@@ -14,8 +14,9 @@
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
 | ANDRIANARIMANJATO Njara | https://github.com/AndrianNjara |
-| … | @… |
+| RAHARIMALALA Henintsoa Tahiana Milenah | https://github.com/MilenahR |
 | RALISON Lanto Tiana Irene | https://github.com/TianaRalison |
+
 
 | | |
 |---|---|
@@ -285,7 +286,7 @@ Scores : densités normalisées par min-max (A = 1, B = C ≈ 0,941, petits obje
 | T = 0,70 | 121 / 900 | 13,4 % |
 | T = 2 | 42 / 900 | 4,7 % |
 
-Ces mesures sont proches des valeurs théoriques calculées exactement : 2,5 % (uniforme), 0 % (glouton), 38,2 %, 56,5 %, 43,6 %, 14,4 % et 5,0 % pour les cinq températures. La courbe a bien une forme **en cloche**, avec un maximum à **T = 0,15**.
+Ces mesures sont proches des valeurs théoriques calculées exactement : 2,5 % (uniforme), 0 % (glouton), 38,1 %, 56,5 %, 43,6 %, 14,4 % et 5,0 % pour les cinq températures. La courbe a bien une forme **en cloche**, avec un maximum à **T = 0,15**.
 
 
 ### Question 8 : courbe et analyse
@@ -415,3 +416,19 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 | … | … |
 | … | … |
 | … | … |
+
+## Partie 3 : reproduction et transparence sur l'IA
+
+Commandes, depuis le dossier principal (matplotlib nécessaire : `python -m pip install matplotlib`) :
+
+```powershell
+python "code/PARTIE 3/question7.py"
+python "code/PARTIE 3/question8.py"
+```
+
+Usage de l'IA pour la Partie 3 :
+- Outil : Claude (Anthropic).
+- Usage : explication des questions, code de `code/PARTIE 3`, interprétation des résultats et vérification du README.
+- Principale demande : traiter la partie 3 étape par étape, avec des explications et des fichiers séparés.
+- Repris : le code proposé, exécuté sur nos machines.
+- Modifié ou rejeté : courbe adaptée à la description du README ; texte existant du groupe conservé.
