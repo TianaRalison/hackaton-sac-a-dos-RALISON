@@ -457,22 +457,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
-
-## Partie 3 : reproduction et transparence sur l'IA
-
-Commandes, depuis le dossier principal (matplotlib nécessaire : `python -m pip install matplotlib`) :
-
-```powershell
-python "code/PARTIE 3/question7.py"
-python "code/PARTIE 3/question8.py"
-```
-
-Usage de l'IA pour la Partie 3 :
-- Outil : Claude (Anthropic).
-- Usage : explication des questions, code de `code/PARTIE 3`, interprétation des résultats et vérification du README.
-- Principale demande : traiter la partie 3 étape par étape, avec des explications et des fichiers séparés.
-- Repris : le code proposé, exécuté sur nos machines.
-- Modifié ou rejeté : courbe adaptée à la description du README ; texte existant du groupe conservé.
+| Njara|02/11/26 |
+| Irène| 02/11/26 |
+|Milenah | 02/11/26 |
