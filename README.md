@@ -13,7 +13,7 @@
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
-| … | @… |
+| ANDRIANARIMANJATO Njara | https://github.com/AndrianNjara |
 | … | @… |
 | … | @… |
 
@@ -61,40 +61,87 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
 |---|---|---|---|---|
-| (1, 1, 0) | {A, B} | … | … | … |
-| (1, 0, 0) | {A} | … | … | … |
-| (0, 1, 1) | {B, C} | … | … | … |
+| (1, 1, 0) | {A, B} |4 + 3 = 7 | 7 + 5 = 12 | poids 7 > 6 |
+| (1, 0, 0) | {A} | 4 | 7 | valeur 7 < 10 |
+| (0, 1, 1) | {B, C} | 3 + 3 = 6 | 5 + 5 = 10 | 6 ≤ 6 et 10 ≥ 10 |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
-…
+Au 1er tirage, A, B et C sont admissibles : 1/3 chacun.
+Si A est tiré : le poids est 4, rien ne rentre ensuite (4 + 3 = 7 > 6), la valeur est 7 < 10 : échec.
+Si B (ou C) est tiré : l'autre rentre (3 + 3 = 6) et la valeur vaut 10 : succès.
+Donc P = 1/3 + 1/3 = 2/3.
 
 ### Questions 2 et 3 — nos choix d'implémentation
 
-- Représentation des objets, d'une décision x et d'un témoin : …
-- Ce que vérifie notre fonction de validation, dans quel ordre : …
-- Comment notre tentative liste les candidats (xⱼ = 0 et wⱼ + Σ wᵢxᵢ ≤ K) et s'arrête : …
+- Représentation des objets, d'une décision x et d'un témoin :
+  - Les objets sont une liste de couples `(poids, valeur)`. L'indice de l'objet est sa position dans la liste (0 à n−1), donc deux objets identiques gardent des indices distincts.
+  - Une décision x est représentée par la liste des indices des objets pris (ceux où xᵢ = 1). Par exemple, x = (0, 1, 1) devient `[1, 2]`.
+  - Un témoin est cette liste d'indices quand elle a été validée. En cas d'échec, on renvoie `None`.
+
+- Ce que vérifie notre fonction de validation, dans quel ordre :
+  1. Les indices existent (chaque indice est compris entre 0 et n−1).
+  2. Il n'y a pas de doublon (un objet n'est pris qu'une seule fois).
+  3. Le poids total est ≤ K.
+  4. La valeur totale est ≥ V.
+
+  Elle renvoie `True` seulement si les quatre conditions sont remplies. On vérifie les indices en premier, pour ne pas lire un objet qui n'existe pas lors du calcul des sommes.
+
+- Comment notre tentative liste les candidats et s'arrête :
+  - Elle part du sac vide (poids 0, valeur 0, aucun objet pris).
+  - À chaque étape, elle teste d'abord la cible : si valeur ≥ V, elle s'arrête et renvoie le témoin (après validation).
+  - Sinon, elle liste les candidats : les objets j non pris (xⱼ = 0) tels que `poids actuel + wⱼ ≤ K`.
+  - Si la liste est vide, elle s'arrête et renvoie `None` (échec).
+  - Sinon, elle tire un seul candidat avec `choisir` (un seul `rng.random()` par choix), l'ajoute au sac, met à jour le poids et la valeur, puis recommence.
+  - Une nouvelle tentative repart toujours du sac vide.
+
 
 ### Premier contrôle
 
 | Instance | Graine | Tentatives | Succès | Taux |
 |---|---|---|---|---|
-| `cours_3` | 101 | … | … | … |
-| `cours_3` | 202 | … | … | … |
-| `cours_3` | 303 | … | … | … |
-| **Total** | | … | … | … |
+| `cours_3` | 101 | 300  | 188 |62,7% |
+| `cours_3` | 202 | 300 | 206 | 68,7% |
+| `cours_3` | 303 | 300 | 208 | 69,9% |
+| **Total** | | 900 | 602 | 66,9% |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
-…
+Notre prédiction était 2/3 ≈ **66,7 %**. Notre mesure est de 602 succès sur 900 tentatives, soit **66,9 %**. L'écart est d'environ 0,2 point : il est très faible.
+
+Les taux par graine varient un peu (62,7 %, 68,7 % et 69,3 %). C'est normal : avec seulement 300 tirages par graine, le hasard fait fluctuer le résultat. En réunissant les trois graines (900 tentatives), la mesure se rapproche de la valeur théorique.
+
+La mesure confirme donc notre raisonnement :
+- si le 1er objet tiré est A (probabilité 1/3), le sac est bloqué et la tentative échoue ;
+- si le 1er objet tiré est B ou C (probabilité 2/3), l'autre rentre ensuite et la tentative réussit.
 
 Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, réponse obtenue, témoin éventuel) :
 
-…
+Le solveur répète `tentative` jusqu'au premier témoin trouvé. Il répond **OUI** s'il en trouve un, et **INCONNU** si le budget est épuisé. Nous l'avons lancé avec un budget de **300 tentatives** et la graine **101**.
+
+| Instance | K | V | Réponse | Tentatives utilisées | Témoin |
+|---|---|---|---|---|---|
+| `cours_3` | 6 | 10 | **OUI** | 1 sur 300 | `[1, 2]` (objets B et C) |
+| `impossible_3` | 6 | 11 | **INCONNU** | 300 sur 300 (budget épuisé) | aucun |
+
+- Sur `cours_3`, la toute première tentative a réussi. Le solveur s'est arrêté tout de suite, sans utiliser le reste du budget.
+- Sur `impossible_3` (mêmes objets, V = 11), aucune des 300 tentatives n'a réussi. Le solveur a utilisé tout son budget et a répondu INCONNU, sans témoin.
 
 **Pourquoi le solveur renvoie-t-il `INCONNU` quand toutes les tentatives échouent ? Que peut-on conclure, et que ne peut-on pas conclure ?**
 
-…
+Notre solveur ne fait que **tirer au hasard** : il n'examine pas toutes les combinaisons possibles. Quand toutes ses tentatives échouent, il sait seulement une chose : « je n'ai rien trouvé avec ce budget ». C'est pourquoi il répond INCONNU et non NON.
+
+- **Ce que l'on peut conclure :**
+  - Une réponse **OUI** est **certaine**. Le témoin est vérifié par `valider` (poids ≤ K et valeur ≥ V), donc la solution existe vraiment.
+  - Une réponse INCONNU indique seulement que le solveur n'a pas trouvé de solution avec ce budget.
+
+- **Ce que l'on ne peut pas conclure :**
+  - On ne peut pas affirmer qu'**aucune solution n'existe**. Le solveur a pu manquer la solution par malchance, ou son budget était trop petit.
+  - Plus le budget est grand, plus le doute diminue, mais il ne disparaît jamais complètement.
+
+- **Sur `impossible_3` (V = 11) :** nous savons que le problème est impossible, car la meilleure valeur avec K = 6 est 10 (B et C). Mais c'est notre **raisonnement** qui le démontre, pas le solveur. Du point de vue du solveur, la seule réponse honnête reste INCONNU.
+
+En résumé : un témoin **prouve** le OUI, mais l'absence de témoin **ne prouve pas** le NON.
 
 ---
 
@@ -102,46 +149,106 @@ Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, r�
 
 ### `qualite_6` : prévision AVANT exécution
 
-- Premier choix du glouton par valeur : … ; conséquence sur le remplissage : …
-- Premier choix du glouton par densité : … ; conséquence sur le remplissage : …
+-**Premier choix du glouton par valeur :** le gros objet, car sa valeur (19) est la plus grande (contre 5 pour les petits).
+  **Conséquence sur le remplissage :** le sac pèse 9, il reste 1 de place. Aucun petit objet (poids 2) ne rentre. La valeur finale est 19 < 25 : **échec à chaque tentative**. Le glouton par valeur est donc prévu à **0 %** de succès.
+
+- **Premier choix du glouton par densité :** un petit objet. Sa densité est 5/2 = 2,5, contre 19/9 ≈ 2,11 pour le gros. Les cinq petits ont le même score : le glouton en tire un au hasard parmi eux, ce qui ne change rien au résultat.
+  **Conséquence sur le remplissage :** après un petit objet (poids 2), le gros (9) ne rentre plus (2 + 9 = 11 > 10). Le glouton prend alors les autres petits : 5 × 2 = 10 de poids et 5 × 5 = 25 de valeur, donc **succès à chaque tentative**. Le glouton par densité est prévu à **100 %** de succès.
 
 ### Question 4 — notre tirage pondéré
 
 Comment nous calculons les probabilités, le cumul et le cas où les arrondis empêchent tout dépassement :
 
-…
+Notre fonction `choisir` reçoit la liste des candidats (les objets admissibles), les scores, la température T et le générateur `rng`. Elle tire **un seul** nombre `u = rng.random()`, uniforme dans [0, 1[, par choix. Elle traite ensuite trois cas.
+
+1. **Uniforme (pas de scores) :** on renvoie le candidat à la position `int(u × nombre de candidats)`. Chaque candidat reçoit une tranche de même taille.
+
+2. **Glouton (T = 0) :**
+   - On calcule le meilleur score m parmi les candidats.
+   - On garde les candidats dont le score vaut m.
+   - On en tire un de façon uniforme avec `u`, à la position `int(u × nombre de meilleurs)`. Cela gère les égalités.
+
+3. **Softmax (T > 0) :**
+   - **Probabilités :** m = score maximal parmi les candidats, puis aᵢ = exp((qᵢ − m) / T) et Pᵢ = aᵢ / Σ aⱼ. On soustrait m pour éviter des nombres énormes dans `exp`, sans changer les probabilités. Le meilleur candidat a toujours aᵢ = 1.
+   - **Cumul :** on parcourt les candidats dans l'ordre et on additionne les Pᵢ. On renvoie le **premier** candidat dont le cumul est **strictement supérieur** à `u`.
+   - **Arrondis :** à cause des arrondis, le cumul final peut valoir 0,9999999 au lieu de 1 et ne jamais dépasser `u` (par exemple si u est très proche de 1). Dans ce cas, on renvoie le **dernier candidat** de la liste.
+
+```python
+def choisir(candidats, scores, T, rng):
+    u = rng.random()                          # un seul tirage par choix
+    if scores is None:                        # uniforme
+        return candidats[int(u * len(candidats))]
+    m = max(scores[j] for j in candidats)
+    if T == 0:                                # glouton
+        meilleurs = [j for j in candidats if scores[j] == m]
+        return meilleurs[int(u * len(meilleurs))]
+    a = [math.exp((scores[j] - m) / T) for j in candidats]   # softmax
+    total = sum(a)
+    cumul = 0.0
+    for j, aj in zip(candidats, a):
+        cumul += aj / total
+        if cumul > u:                         # strictement supérieur
+            return j
+    return candidats[-1]                      # sécurité contre les arrondis
+```
+
+Avec un seul tirage de `u` par choix et une graine fixée, nos résultats sont reproductibles.
+
+
 
 ### Question 5 — calcul à la main (`cours_3`, densités brutes, T = 0,10)
 
-| Objet | Densité qᵢ | aᵢ | Pᵢ | Cumul |
-|---|---|---|---|---|
-| A | … | … | … | … |
-| B | … | … | … | … |
-| C | … | … | … | … |
+Au premier tirage, les trois objets sont admissibles (F = {A, B, C}).
 
-Somme des probabilités : … · Objet tiré pour u = 0,60 : …
+Densités : A = 7/4 = 1,75 ; B = C = 5/3 ≈ 1,6667. Le meilleur score est m = 1,75.
+
+| Objet | Densité qᵢ | aᵢ = exp((qᵢ − m)/T) | Pᵢ = aᵢ / Σ aⱼ | Cumul |
+|---|---|---|---|---|
+| A | 1,75 | exp(0) = 1 | 1 / 1,8692 ≈ **0,5350** | 0,5350 |
+| B | 1,6667 | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 0,7675 |
+| C | 1,6667 | exp(−0,8333) ≈ 0,4346 | 0,4346 / 1,8692 ≈ **0,2325** | 1,0000 |
+
+Détail du calcul :
+- Pour B et C : (1,6667 − 1,75) / 0,10 = −0,0833 / 0,10 = −0,8333, donc a = exp(−0,8333) ≈ 0,4346.
+- Somme des aⱼ : 1 + 0,4346 + 0,4346 = 1,8692.
+
+Somme des probabilités : 0,5350 + 0,2325 + 0,2325 = **1**  · Objet tiré pour u = 0,60 : **B**.
+
+Raison : on parcourt les cumuls dans l'ordre A, B, C. Le cumul de A (0,5350) n'est pas strictement supérieur à 0,60. Le cumul de B (0,7675) l'est, donc on renvoie B.
 
 ### Question 6 — vérification et mesures
 
 Vérification du tirage pondéré sur une liste fixe (nombre de tirages, fréquences observées et probabilités attendues) :
 
+Liste fixe : A, B, C avec les densités brutes de `cours_3` (1,75 ; 1,6667 ; 1,6667) et T = 0,10. Nous avons fait **100 000 tirages** avec la graine 101.
+
 | Objet | Probabilité attendue | Fréquence observée |
 |---|---|---|
-| A | … | … |
-| B | … | … |
-| C | … | … |
+| A | 0,5350 | 0,5323 (53 225 tirages) |
+| B | 0,2325 | 0,2349 (23 490 tirages) |
+| C | 0,2325 | 0,2329 (23 285 tirages) |
+
+Les fréquences observées sont proches des probabilités attendues (écart inférieur à 0,3 point). Notre tirage pondéré est donc correct.
 
 Mesures sur `qualite_6` (scores normalisés) :
 
+K = 10, V = 25. Graines 101, 202 et 303, avec 300 tentatives par graine (900 au total par politique).
+
 | Politique | Succès / tentatives | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par valeur | … | … |
-| Glouton par densité | … | … |
+| Uniforme | 755 / 900 | 83,9 % |
+| Glouton par valeur | 0 / 900 | 0 % |
+| Glouton par densité | 900 / 900 | 100 % |
 
 Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualités :
 
-…
+Oui, les deux gloutons se sont comportés exactement comme prévu.
+
+- **Glouton par valeur : 0 % (prévu 0 %).** Il prend toujours le gros objet (valeur 19) en premier. Le poids monte à 9 et aucun petit objet (poids 2) ne rentre plus. La valeur reste à 19, inférieure à 25.
+- **Glouton par densité : 100 % (prévu 100 %).** Les petits objets ont la meilleure densité (5/2 = 2,5 contre 19/9 ≈ 2,11). Il les prend tous : poids 10 et valeur 25, donc la cible est atteinte à chaque fois.
+- **Uniforme : 83,9 % (prévu 5/6 ≈ 83,3 %).** Il échoue seulement quand il tire le gros objet en premier, avec une probabilité de 1/6. La mesure est très proche de la prévision.
+
+**Comparaison des deux qualités :** la valeur seule est trompeuse, car elle ignore la place que l'objet prend dans le sac. La densité (valeur par unité de poids) tient compte de la capacité. Elle est ici bien meilleure : 100 % contre 0 %. Les deux gloutons sont déterministes (0 % ou 100 %), alors que l'uniforme donne un résultat intermédiaire.
 
 ---
 
@@ -149,19 +256,37 @@ Les gloutons se sont-ils comportés comme prévu ? Comparaison des deux qualité
 
 Avant de mesurer, sur `compromis_10` : que se passe-t-il si le tirage favorise presque toujours le plus grand score ? Et si les dix objets sont presque équiprobables ?
 
-…
+Instance : A (4, 7), B (3, 5), C (3, 5) et sept objets « petits » (3, 1). K = 6 et V = 10. La **seule** solution est {B, C} : il faut tirer B et C aux deux premiers tirages, dans n'importe quel ordre.
 
-### Question 7 — mesures (graines 101, 202, 303 ; 300 tentatives par graine)
+- **Si le tirage favorise presque toujours le plus grand score :**
+  - Le meilleur score est celui de A (densité 1,75, contre 1,67 pour B et C). On tire donc presque toujours A en premier.
+  - Le poids passe à 4. Il reste 2 de place, et tous les autres objets pèsent 3 : plus rien ne rentre. La valeur est 7 < 10 : **échec**.
+  - Le glouton pur (T = 0) est donc prévu à **0 %** de succès.
+
+- **Si les dix objets sont presque équiprobables (uniforme ou T très grand) :**
+  - Au 1er tirage, on tire B ou C avec une probabilité de 2/10. Au 2e tirage, il reste 8 candidats (le partenaire et les 7 petits ; A ne rentre plus). Il faut tomber sur le partenaire : 1/8.
+  - P(succès) = 2 × (1/10) × (1/8) = 1/40 = **2,5 %**.
+  - On risque de choisir un petit objet de valeur 1 : la cible 10 devient inatteignable. C'est aussi un **échec** presque certain.
+
+**Conclusion avant mesure :** les deux extrêmes échouent, donc le meilleur réglage devrait se trouver **entre les deux**, avec une température moyenne.
+
+
+### Question 7 : mesures (graines 101, 202, 303 ; 300 tentatives par graine)
+
+Scores : densités normalisées par min-max (A = 1, B = C ≈ 0,941, petits objets = 0). Chaque réglage utilise les mêmes graines et 300 tentatives par graine, soit 900 tentatives au total. Les lignes brutes (une par réglage et par graine) sont dans `mesures_compromis10.csv`.
 
 | Réglage | Succès / tentatives (total des 3 graines) | Taux |
 |---|---|---|
-| Uniforme | … | … |
-| Glouton par densité (T = 0) | … | … |
-| T = 0,05 | … | … |
-| T = 0,15 | … | … |
-| T = 0,30 | … | … |
-| T = 0,70 | … | … |
-| T = 2 | … | … |
+| Uniforme | 20 / 900 | 2,2 % |
+| Glouton par densité (T = 0) | 0 / 900 | 0 % |
+| T = 0,05 | 341 / 900 | 37,9 % |
+| T = 0,15 | 503 / 900 | **55,9 %** |
+| T = 0,30 | 390 / 900 | 43,3 % |
+| T = 0,70 | 121 / 900 | 13,4 % |
+| T = 2 | 42 / 900 | 4,7 % |
+
+Ces mesures sont proches des valeurs théoriques calculées exactement : 2,5 % (uniforme), 0 % (glouton), 38,2 %, 56,5 %, 43,6 %, 14,4 % et 5,0 % pour les cinq températures. La courbe a bien une forme **en cloche**, avec un maximum à **T = 0,15**.
+
 
 ### Question 8 — courbe et analyse
 
