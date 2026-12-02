@@ -41,18 +41,57 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
-…
+python main.py
 ```
 
 Organisation du dépôt (un mot par fichier ou dossier) :
 
 ```
-…
+Organisation du dépôt (un mot par fichier ou dossier) :
+
+```
+code/
+ PARTIE 1/                 validation
+    functionChoisir.py       choix
+    functionTentative.py     tentative
+    functionValider.py       validation
+    impossible_3.py          impossibilité
+    Question3.py             question3
+    solveur_budget.py        solveur
+    tauxDeSucces.py          succès
+ PARTIE 2/                 pondération
+    functionChoisir2.py      tirage
+    functionNormaliser.py    normalisation
+    functionQualites.py      qualité
+    functionTentative2.py    tentative
+    mesuresQualite6.py       mesures
+    testTiragePondere.py     test
+ PARTIE 3/                 expériences
+    charger_instance.py      chargement
+    chemins.py               chemins
+    ecrire_csv.py            écriture
+    mesurer.py               mesure
+    question7.py             question7
+    question8.py             question8
+    scores_compromis.py      scores
+ instances/                instances
+ mesures_compromis/        résultats
+ .gitignore                exclusions
+ courbe_temperature.png    courbe
+ main.py                   lancement
+ README.md                 compte-rendu
 ```
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
-…
+| Colonne | Sens |
+|---|---|
+| `reglage` | Stratégie de sélection testée : `uniforme` (choix au hasard), `glouton` (toujours le meilleur choix estimé) ou `softmax` (choix probabiliste pondéré par la qualité). |
+| `T` | Température du softmax. Plus elle est basse, plus on se rapproche du glouton ; plus elle est haute, plus on se rapproche de l'uniforme. Vide pour `uniforme`, `0` pour `glouton`. |
+| `graine` | Graine aléatoire (101, 202, 303) pour rendre l'essai reproductible. Trois graines par réglage permettent de mesurer la variabilité. |
+| `tentatives` | Nombre d'essais par exécution (ici 300). |
+| `succes` | Nombre d'essais ayant donné un résultat réussi. |
+| `taux` | Taux de réussite : `succes / tentatives`, arrondi à 4 décimales. |
 
 ---
 
@@ -368,14 +407,19 @@ Cochez une case :
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
+|Njara|ChatGPT https://chatgpt.com/share/6b100fb2-f2cc-83ea-9663-dea2c2198cab |comprendre, concevoir, coder, déboguer, rédiger |partie I |
+|Irene|ChatGPT https://chatgpt.com/share/6b1012a0-213c-83ea-a877-a53b839a59e4 |comprendre, concevoir, coder, déboguer, rédiger |partie II |
+|Milenah|ChatGPT https://chatgpt.com/share/6b10159a-3388-83e9-a43a-f0fa871d9f64 |comprendre, concevoir, coder, déboguer, rédiger |partie III |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
-2. …
+1. « allons tout de suite a la partie 3 de notre hackathon car c'est ma part. »
+
+2. « Je souhaite avancer étape par étape dans la réalisation de ma partie, comprendre les algorithmes et écrire le code progressivement, avec des corrections avant de continuer. »
+
+3. « nous devront completer dans un fichier readme »
 
 ### Ce que nous avons fait des réponses
 
@@ -385,19 +429,19 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 
 ### Comment nous avons vérifié
 
-Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une erreur ou limite repérée dans une réponse d'IA, ou dites qu'il n'y en a pas eu.
-
-…
-
+- **Calculs à la main** : pour la question 1 (`cours_3`, K = 6, V = 10), nous avons calculé à la main le poids et la valeur de chaque décision, puis comparé avec le verdict du validateur (`functionValider.py`).
+- **Tests** : `testTiragePondere.py` vérifie le tirage pondéré. [Préciser ce qui est testé : fréquences observées vs probabilités attendues, nombre de tirages.]
+- **Comparaison avec la théorie** : [Préciser, par ex. taux de succès mesuré (`tauxDeSucces.py`) vs prédiction de 1/3 par objet au premier tirage.]
+- **Erreur ou limite repérée dans une réponse d'IA** : [À compléter : quelle réponse, quelle erreur, comment vous l'avez détectée, comment vous l'avez corrigée.] Si aucune n'a été repérée : « Nous n'avons pas repéré d'erreur dans les réponses d'IA que nous avons utilisées. »
 ---
 
 ## 8. Répartition du travail
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| Njara | PARTIE 1 |
+| IRENE | PARTIE 2 |
+| MILENAH | PARTIE 3 |
 
 ---
 
@@ -405,7 +449,7 @@ Tests, calculs à la main, comparaison avec la théorie… Indiquez au moins une
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-…
+lecon pedagogique (pdf)
 
 ---
 
