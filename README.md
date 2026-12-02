@@ -407,14 +407,19 @@ Cochez une case :
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … | … | … | … |
+|Njara|ChatGPT https://chatgpt.com/share/6b100fb2-f2cc-83ea-9663-dea2c2198cab |comprendre, concevoir, coder, déboguer, rédiger |partie I |
+|Irene|ChatGPT https://chatgpt.com/share/6b1012a0-213c-83ea-a877-a53b839a59e4 |comprendre, concevoir, coder, déboguer, rédiger |partie II |
+|Milenah|ChatGPT https://chatgpt.com/share/6b10159a-3388-83e9-a43a-f0fa871d9f64 |comprendre, concevoir, coder, déboguer, rédiger |partie III |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. …
-2. …
+1. « allons tout de suite a la partie 3 de notre hackathon car c'est ma part. »
+
+2. « Je souhaite avancer étape par étape dans la réalisation de ma partie, comprendre les algorithmes et écrire le code progressivement, avec des corrections avant de continuer. »
+
+3. « nous devront completer dans un fichier readme »
 
 ### Ce que nous avons fait des réponses
 
