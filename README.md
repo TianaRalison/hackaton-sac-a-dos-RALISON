@@ -101,9 +101,9 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
 | ---------- | -------- | -------------------- | ---------------------- | --------------------------------- |
-| (1, 1, 0)  | {A, B}   | 4 + 3 = 7            | 7 + 5 = 12             | poids 7 > 6                       |
-| (1, 0, 0)  | {A}      | 4                    | 7                      | valeur 7 < 10                     |
-| (0, 1, 1)  | {B, C}   | 3 + 3 = 6            | 5 + 5 = 10             | 6 ≤ 6 et 10 ≥ 10                  |
+| (1, 1, 0)  | {A, B}   | 4 + 3 = 7            | 7 + 5 = 12             | poids 7 > 6 REFUSER               |
+| (1, 0, 0)  | {A}      | 4                    | 7                      | valeur 7 < 10 REFUSER             |
+| (0, 1, 1)  | {B, C}   | 3 + 3 = 6            | 5 + 5 = 10             | 6 ≤ 6 et 10 ≥ 10 ACCEPTER         |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
@@ -496,9 +496,9 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre  | Date     |
 | ------- | -------- |
-| Njara   | 02/12/26 |
-| Irène   | 02/12/26 |
-| Milenah | 02/12/26 |
+| Njara   | 03/12/26 |
+| Irène   | 03/12/26 |
+| Milenah | 03/12/26 |
 
 ```
 
