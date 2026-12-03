@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-# Dossier principal du projet (deux niveaux au-dessus de "PARTIE 3")
+
 RACINE = Path(__file__).resolve().parents[2]
 
 
@@ -12,7 +12,7 @@ def charger_instance(nom):
         return json.load(fichier)
 
 
-# Test : s'exécute seulement si on lance ce fichier directement
+
 if __name__ == "__main__":
     instance = charger_instance("compromis_10")
     print("K =", instance["capacite"])

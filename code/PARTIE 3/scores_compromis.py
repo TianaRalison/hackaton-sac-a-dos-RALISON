@@ -1,4 +1,4 @@
-import chemins  # doit être avant les imports des Parties 1 et 2
+import chemins  
 
 from charger_instance import charger_instance
 from functionQualites import qualites

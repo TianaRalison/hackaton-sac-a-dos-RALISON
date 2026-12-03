@@ -1,4 +1,4 @@
-import chemins  # doit être avant les imports des Parties 1 et 2
+import chemins  
 
 from charger_instance import charger_instance
 from scores_compromis import scores_densite
@@ -14,7 +14,6 @@ K = instance["capacite"]
 V = instance["cible"]
 scores = scores_densite(objets)
 
-# Chaque réglage : (nom, scores à utiliser, température)
 reglages = [
     ("uniforme", None, None),
     ("glouton", scores, 0),

@@ -5,7 +5,6 @@ import matplotlib.pyplot as plt
 from charger_instance import RACINE
 from ecrire_csv import CHEMIN_CSV
 
-# Le README cherche l'image dans le dossier principal
 IMAGE = RACINE / "courbe_temperature.png"
 
 # 1. Additionner les succès et les tentatives de chaque réglage
