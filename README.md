@@ -17,12 +17,11 @@
 | RAHARIMALALA Henintsoa Tahiana Milenah | https://github.com/MilenahR     |
 | RALISON Lanto Tiana Irene              | https://github.com/TianaRalison |
 
-
-| | |
-|---|---|
-| **Dépôt** | https://github.com/TianaRalison/hackaton-sac-a-dos-RALISON |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
-| **Date du dernier commit** | 03 Dec 2026 |
+|                                                                                                                                                           |                                                            |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| **Dépôt**                                                                                                                                                 | https://github.com/TianaRalison/hackaton-sac-a-dos-RALISON |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui                                                        |
+| **Date du dernier commit**                                                                                                                                | 03 Dec 2026                                                |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -30,13 +29,13 @@ Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/ha
 
 ## 0. Reproduire nos résultats
 
-| | |
-|---|---|
-| **Langage et version** | Python 3.15 |
+|                                           |                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Langage et version**                    | Python 3.15                                                                                                                                                                                                                                                                                                                               |
 | **Bibliothèques utilisées** (et pourquoi) | `random` (générateur pseudo-aléatoire avec graine), `math` (`exp` du softmax), `json` (lecture des instances), `csv` (écriture des mesures), `matplotlib` (courbe de température), `pathlib` (chemins des fichiers), `sys` (gestion des chemins d'import), `collections.Counter` (comptage des fréquences dans le test du tirage pondéré) |
-| **Générateur pseudo-aléatoire** | `random.Random(graine)` de la bibliothèque standard : une instance indépendante par graine (101, 202, 303), créée au début de chaque série de tentatives. Un seul `rng.random()` par choix. |
-| **Graines** | 101, 202, 303 |
-| **Tentatives par graine et par réglage** | 300 (soit 900 par réglage) |
+| **Générateur pseudo-aléatoire**           | `random.Random(graine)` de la bibliothèque standard : une instance indépendante par graine (101, 202, 303), créée au début de chaque série de tentatives. Un seul `rng.random()` par choix.                                                                                                                                               |
+| **Graines**                               | 101, 202, 303                                                                                                                                                                                                                                                                                                                             |
+| **Tentatives par graine et par réglage**  | 300 (soit 900 par réglage)                                                                                                                                                                                                                                                                                                                |
 
 Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
@@ -81,18 +80,18 @@ courbe_temperature.png = courbe
 main.py = lancement
 README.md = compte-rendu
 
-````
+```
 
 Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et sens de chacune.
 
-| Colonne | Sens |
-|---|---|
-| `reglage` | Stratégie de sélection testée : `uniforme` (choix au hasard), `glouton` (toujours le meilleur choix estimé) ou `softmax` (choix probabiliste pondéré par la qualité). |
-| `T` | Température du softmax. Plus elle est basse, plus on se rapproche du glouton ; plus elle est haute, plus on se rapproche de l'uniforme. Vide pour `uniforme`, `0` pour `glouton`. |
-| `graine` | Graine aléatoire (101, 202, 303) pour rendre l'essai reproductible. Trois graines par réglage permettent de mesurer la variabilité. |
-| `tentatives` | Nombre d'essais par exécution (ici 300). |
-| `succes` | Nombre d'essais ayant donné un résultat réussi. |
-| `taux` | Taux de réussite : `succes / tentatives`, arrondi à 4 décimales. |
+| Colonne      | Sens                                                                                                                                                                              |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `reglage`    | Stratégie de sélection testée : `uniforme` (choix au hasard), `glouton` (toujours le meilleur choix estimé) ou `softmax` (choix probabiliste pondéré par la qualité).             |
+| `T`          | Température du softmax. Plus elle est basse, plus on se rapproche du glouton ; plus elle est haute, plus on se rapproche de l'uniforme. Vide pour `uniforme`, `0` pour `glouton`. |
+| `graine`     | Graine aléatoire (101, 202, 303) pour rendre l'essai reproductible. Trois graines par réglage permettent de mesurer la variabilité.                                               |
+| `tentatives` | Nombre d'essais par exécution (ici 300).                                                                                                                                          |
+| `succes`     | Nombre d'essais ayant donné un résultat réussi.                                                                                                                                   |
+| `taux`       | Taux de réussite : `succes / tentatives`, arrondi à 4 décimales.                                                                                                                  |
 
 ---
 
@@ -101,10 +100,10 @@ Format de nos fichiers CSV (une ligne par réglage et par graine) : colonnes et 
 ### Question 1 — à la main, sur `cours_3` (K = 6, V = 10)
 
 | Décision x | Ensemble | Poids emporté Σ wᵢxᵢ | Valeur emportée Σ vᵢxᵢ | Verdict du validateur (et raison) |
-|---|---|---|---|---|
-| (1, 1, 0) | {A, B} |4 + 3 = 7 | 7 + 5 = 12 | poids 7 > 6 |
-| (1, 0, 0) | {A} | 4 | 7 | valeur 7 < 10 |
-| (0, 1, 1) | {B, C} | 3 + 3 = 6 | 5 + 5 = 10 | 6 ≤ 6 et 10 ≥ 10 |
+| ---------- | -------- | -------------------- | ---------------------- | --------------------------------- |
+| (1, 1, 0)  | {A, B}   | 4 + 3 = 7            | 7 + 5 = 12             | poids 7 > 6                       |
+| (1, 0, 0)  | {A}      | 4                    | 7                      | valeur 7 < 10                     |
+| (0, 1, 1)  | {B, C}   | 3 + 3 = 6            | 5 + 5 = 10             | 6 ≤ 6 et 10 ≥ 10                  |
 
 **Prédiction** de la probabilité de succès d'une tentative uniforme, avec le raisonnement :
 
@@ -116,35 +115,34 @@ Donc P = 1/3 + 1/3 = 2/3.
 ### Questions 2 et 3 — nos choix d'implémentation
 
 - Représentation des objets, d'une décision x et d'un témoin :
-  - Les objets sont une liste de couples `(poids, valeur)`. L'indice de l'objet est sa position dans la liste (0 à n−1), donc deux objets identiques gardent des indices distincts.
-  - Une décision x est représentée par la liste des indices des objets pris (ceux où xᵢ = 1). Par exemple, x = (0, 1, 1) devient `[1, 2]`.
-  - Un témoin est cette liste d'indices quand elle a été validée. En cas d'échec, on renvoie `None`.
+    - Les objets sont une liste de couples `(poids, valeur)`. L'indice de l'objet est sa position dans la liste (0 à n−1), donc deux objets identiques gardent des indices distincts.
+    - Une décision x est représentée par la liste des indices des objets pris (ceux où xᵢ = 1). Par exemple, x = (0, 1, 1) devient `[1, 2]`.
+    - Un témoin est cette liste d'indices quand elle a été validée. En cas d'échec, on renvoie `None`.
 
 - Ce que vérifie notre fonction de validation, dans quel ordre :
-  1. Les indices existent (chaque indice est compris entre 0 et n−1).
-  2. Il n'y a pas de doublon (un objet n'est pris qu'une seule fois).
-  3. Le poids total est ≤ K.
-  4. La valeur totale est ≥ V.
+    1. Les indices existent (chaque indice est compris entre 0 et n−1).
+    2. Il n'y a pas de doublon (un objet n'est pris qu'une seule fois).
+    3. Le poids total est ≤ K.
+    4. La valeur totale est ≥ V.
 
-  Elle renvoie `True` seulement si les quatre conditions sont remplies. On vérifie les indices en premier, pour ne pas lire un objet qui n'existe pas lors du calcul des sommes.
+    Elle renvoie `True` seulement si les quatre conditions sont remplies. On vérifie les indices en premier, pour ne pas lire un objet qui n'existe pas lors du calcul des sommes.
 
 - Comment notre tentative liste les candidats et s'arrête :
-  - Elle part du sac vide (poids 0, valeur 0, aucun objet pris).
-  - À chaque étape, elle teste d'abord la cible : si valeur ≥ V, elle s'arrête et renvoie le témoin (après validation).
-  - Sinon, elle liste les candidats : les objets j non pris (xⱼ = 0) tels que `poids actuel + wⱼ ≤ K`.
-  - Si la liste est vide, elle s'arrête et renvoie `None` (échec).
-  - Sinon, elle tire un seul candidat avec `choisir` (un seul `rng.random()` par choix), l'ajoute au sac, met à jour le poids et la valeur, puis recommence.
-  - Une nouvelle tentative repart toujours du sac vide.
-
+    - Elle part du sac vide (poids 0, valeur 0, aucun objet pris).
+    - À chaque étape, elle teste d'abord la cible : si valeur ≥ V, elle s'arrête et renvoie le témoin (après validation).
+    - Sinon, elle liste les candidats : les objets j non pris (xⱼ = 0) tels que `poids actuel + wⱼ ≤ K`.
+    - Si la liste est vide, elle s'arrête et renvoie `None` (échec).
+    - Sinon, elle tire un seul candidat avec `choisir` (un seul `rng.random()` par choix), l'ajoute au sac, met à jour le poids et la valeur, puis recommence.
+    - Une nouvelle tentative repart toujours du sac vide.
 
 ### Premier contrôle
 
-| Instance | Graine | Tentatives | Succès | Taux |
-|---|---|---|---|---|
-| `cours_3` | 101 | 300  | 188 |62,7% |
-| `cours_3` | 202 | 300 | 206 | 68,7% |
-| `cours_3` | 303 | 300 | 208 | 69,3% |
-| **Total** | | 900 | 602 | 66,9% |
+| Instance  | Graine | Tentatives | Succès | Taux  |
+| --------- | ------ | ---------- | ------ | ----- |
+| `cours_3` | 101    | 300        | 188    | 62,7% |
+| `cours_3` | 202    | 300        | 206    | 68,7% |
+| `cours_3` | 303    | 300        | 208    | 69,3% |
+| **Total** |        | 900        | 602    | 66,9% |
 
 Écart entre notre prédiction et notre mesure, et explication :
 
@@ -153,6 +151,7 @@ Notre prédiction était 2/3 ≈ **66,7 %**. Notre mesure est de 602 succès sur
 Les taux par graine varient un peu (62,7 %, 68,7 % et 69,3 %). C'est normal : avec seulement 300 tirages par graine, le hasard fait fluctuer le résultat. En réunissant les trois graines (900 tentatives), la mesure se rapproche de la valeur théorique.
 
 La mesure confirme donc notre raisonnement :
+
 - si le 1er objet tiré est A (probabilité 1/3), le sac est bloqué et la tentative échoue ;
 - si le 1er objet tiré est B ou C (probabilité 2/3), l'autre rentre ensuite et la tentative réussit.
 
@@ -160,10 +159,10 @@ Notre solveur à budget sur `cours_3` et sur `impossible_3` (budget utilisé, r�
 
 Le solveur répète `tentative` jusqu'au premier témoin trouvé. Il répond **OUI** s'il en trouve un, et **INCONNU** si le budget est épuisé. Nous l'avons lancé avec un budget de **300 tentatives** et la graine **101**.
 
-| Instance | K | V | Réponse | Tentatives utilisées | Témoin |
-|---|---|---|---|---|---|
-| `cours_3` | 6 | 10 | **OUI** | 1 sur 300 | `[1, 2]` (objets B et C) |
-| `impossible_3` | 6 | 11 | **INCONNU** | 300 sur 300 (budget épuisé) | aucun |
+| Instance       | K   | V   | Réponse     | Tentatives utilisées        | Témoin                   |
+| -------------- | --- | --- | ----------- | --------------------------- | ------------------------ |
+| `cours_3`      | 6   | 10  | **OUI**     | 1 sur 300                   | `[1, 2]` (objets B et C) |
+| `impossible_3` | 6   | 11  | **INCONNU** | 300 sur 300 (budget épuisé) | aucun                    |
 
 - Sur `cours_3`, la toute première tentative a réussi. Le solveur s'est arrêté tout de suite, sans utiliser le reste du budget.
 - Sur `impossible_3` (mêmes objets, V = 11), aucune des 300 tentatives n'a réussi. Le solveur a utilisé tout son budget et a répondu INCONNU, sans témoin.
@@ -173,12 +172,12 @@ Le solveur répète `tentative` jusqu'au premier témoin trouvé. Il répond **O
 Notre solveur ne fait que **tirer au hasard** : il n'examine pas toutes les combinaisons possibles. Quand toutes ses tentatives échouent, il sait seulement une chose : « je n'ai rien trouvé avec ce budget ». C'est pourquoi il répond INCONNU et non NON.
 
 - **Ce que l'on peut conclure :**
-  - Une réponse **OUI** est **certaine**. Le témoin est vérifié par `valider` (poids ≤ K et valeur ≥ V), donc la solution existe vraiment.
-  - Une réponse INCONNU indique seulement que le solveur n'a pas trouvé de solution avec ce budget.
+    - Une réponse **OUI** est **certaine**. Le témoin est vérifié par `valider` (poids ≤ K et valeur ≥ V), donc la solution existe vraiment.
+    - Une réponse INCONNU indique seulement que le solveur n'a pas trouvé de solution avec ce budget.
 
 - **Ce que l'on ne peut pas conclure :**
-  - On ne peut pas affirmer qu'**aucune solution n'existe**. Le solveur a pu manquer la solution par malchance, ou son budget était trop petit.
-  - Plus le budget est grand, plus le doute diminue, mais il ne disparaît jamais complètement.
+    - On ne peut pas affirmer qu'**aucune solution n'existe**. Le solveur a pu manquer la solution par malchance, ou son budget était trop petit.
+    - Plus le budget est grand, plus le doute diminue, mais il ne disparaît jamais complètement.
 
 - **Sur `impossible_3` (V = 11) :** nous savons que le problème est impossible, car la meilleure valeur avec K = 6 est 10 (B et C). Mais c'est notre **raisonnement** qui le démontre, pas le solveur. Du point de vue du solveur, la seule réponse honnête reste INCONNU.
 
@@ -205,14 +204,14 @@ Notre fonction `choisir` reçoit la liste des candidats (les objets admissibles)
 1. **Uniforme (pas de scores) :** on renvoie le candidat à la position `int(u × nombre de candidats)`. Chaque candidat reçoit une tranche de même taille.
 
 2. **Glouton (T = 0) :**
-   - On calcule le meilleur score m parmi les candidats.
-   - On garde les candidats dont le score vaut m.
-   - On en tire un de façon uniforme avec `u`, à la position `int(u × nombre de meilleurs)`. Cela gère les égalités.
+    - On calcule le meilleur score m parmi les candidats.
+    - On garde les candidats dont le score vaut m.
+    - On en tire un de façon uniforme avec `u`, à la position `int(u × nombre de meilleurs)`. Cela gère les égalités.
 
 3. **Softmax (T > 0) :**
-   - **Probabilités :** m = score maximal parmi les candidats, puis aᵢ = exp((qᵢ − m) / T) et Pᵢ = aᵢ / Σ aⱼ. On soustrait m pour éviter des nombres énormes dans `exp`, sans changer les probabilités. Le meilleur candidat a toujours aᵢ = 1.
-   - **Cumul :** on parcourt les candidats dans l'ordre et on additionne les Pᵢ. On renvoie le **premier** candidat dont le cumul est **strictement supérieur** à `u`.
-   - **Arrondis :** à cause des arrondis, le cumul final peut valoir 0,9999999 au lieu de 1 et ne jamais dépasser `u` (par exemple si u est très proche de 1). Dans ce cas, on renvoie le **dernier candidat** de la liste.
+    - **Probabilités :** m = score maximal parmi les candidats, puis aᵢ = exp((qᵢ − m) / T) et Pᵢ = aᵢ / Σ aⱼ. On soustrait m pour éviter des nombres énormes dans `exp`, sans changer les probabilités. Le meilleur candidat a toujours aᵢ = 1.
+    - **Cumul :** on parcourt les candidats dans l'ordre et on additionne les Pᵢ. On renvoie le **premier** candidat dont le cumul est **strictement supérieur** à `u`.
+    - **Arrondis :** à cause des arrondis, le cumul final peut valoir 0,9999999 au lieu de 1 et ne jamais dépasser `u` (par exemple si u est très proche de 1). Dans ce cas, on renvoie le **dernier candidat** de la liste.
 
 ```python
 
@@ -275,7 +274,7 @@ def choisir(rng, candidats, scores, T):
 
     # Protection contre les erreurs d'arrondi
     return candidats[-1]
-
+```
 
 Avec un seul tirage de `u` par choix et une graine fixée, nos résultats sont reproductibles.
 
@@ -460,11 +459,11 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 
 ### Ce que nous avons fait des réponses
 
-| Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
-|---|---|---|---|
-| Partie 1 | Les explications de l'énoncé et le déroulement de `tentative` sur `cours_3` (sac vide, test de la cible, liste des candidats, arrêt si la liste est vide) ; calculs à la main de la question 1 | [à vérifier : ce qui a été adapté dans `functionTentative.py` / `functionValider.py`, et pourquoi] | [à vérifier : une suggestion ignorée, sinon écrire « Rien »] |
-| Partie 2 | La démarche en étapes de `choisir` (cas liste vide, puis glouton avec `max`) ; le code de l'étape 1 ecrit a la main, validé tel quel | [à vérifier : la suite de `choisir` (softmax, cumul, `u` unique) telle qu'elle est dans `functionChoisir2.py`] | [à vérifier : sinon « Rien »] |
-| Partie 3 | La structure de la liste `politiques` (nom, scores, température) et la boucle politique → graine → tentatives | Paramètres corrigés d'après l'énoncé : graines `[0, 1, 2, 3, 4]` → `[101, 202, 303]`, 1000 → 300 tentatives par graine, températures 0.1 / 0.2 / 0.5 / 1.0 → 0,05 / 0,15 / 0,30 / 0,70 / 2, pour respecter le protocole imposé | [à vérifier : sinon « Rien »] |
+| Partie   | Repris tel quel                                                                                                                                                                                | Modifié (comment, pourquoi)                                                                                                                                                                                                    | Rejeté (pourquoi)                                            |
+| -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| Partie 1 | Les explications de l'énoncé et le déroulement de `tentative` sur `cours_3` (sac vide, test de la cible, liste des candidats, arrêt si la liste est vide) ; calculs à la main de la question 1 | [à vérifier : ce qui a été adapté dans `functionTentative.py` / `functionValider.py`, et pourquoi]                                                                                                                             | [à vérifier : une suggestion ignorée, sinon écrire « Rien »] |
+| Partie 2 | La démarche en étapes de `choisir` (cas liste vide, puis glouton avec `max`) ; le code de l'étape 1 ecrit a la main, validé tel quel                                                           | [à vérifier : la suite de `choisir` (softmax, cumul, `u` unique) telle qu'elle est dans `functionChoisir2.py`]                                                                                                                 | [à vérifier : sinon « Rien »]                                |
+| Partie 3 | La structure de la liste `politiques` (nom, scores, température) et la boucle politique → graine → tentatives                                                                                  | Paramètres corrigés d'après l'énoncé : graines `[0, 1, 2, 3, 4]` → `[101, 202, 303]`, 1000 → 300 tentatives par graine, températures 0.1 / 0.2 / 0.5 / 1.0 → 0,05 / 0,15 / 0,30 / 0,70 / 2, pour respecter le protocole imposé | [à vérifier : sinon « Rien »]                                |
 
 ### Comment nous avons vérifié
 
@@ -477,11 +476,11 @@ Copiez les invites les plus importantes, telles qu'elles ont été écrites, en 
 
 ## 8. Répartition du travail
 
-| Membre | Contributions principales (parties, fichiers, fonctions) |
-|---|---|
-| Njara | PARTIE 1 |
-| Irene | PARTIE 2 |
-| Milenah | PARTIE 3 |
+| Membre  | Contributions principales (parties, fichiers, fonctions) |
+| ------- | -------------------------------------------------------- |
+| Njara   | PARTIE 1                                                 |
+| Irene   | PARTIE 2                                                 |
+| Milenah | PARTIE 3                                                 |
 
 ---
 
@@ -500,4 +499,7 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 | Njara   | 02/12/26 |
 | Irène   | 02/12/26 |
 | Milenah | 02/12/26 |
-````
+
+```
+
+```
